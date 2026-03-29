@@ -3,7 +3,7 @@
 {% block content %}
 <div id="reset-form">
     <h2>Forgot your password? We will email you a new one.</h2>
-    <form action="{% url shared.views.forgot_password %}" method="POST">
+    <form action="{% url 'forgot_password' %}" method="POST">
         {% csrf_token %}
         <table>
             <tr>

@@ -1,12 +1,13 @@
-from django.conf.urls.defaults import *
+from django.urls import path
+from mime import views
 
-urlpatterns = patterns('mime.views',
-    url(r'^$', 'own_feed'),
-    url(r'^create_mime/$', 'mime_create'),
-    url(r'^delete_mime/$', 'mime_delete'),
-    url(r'^(?P<user_name>\w+)/$', 'other_feed'),
-    url(r'^(?P<user_name>\w+)/follow/$', 'follow'),
-    url(r'^(?P<user_name>\w+)/unfollow/$', 'unfollow'),
-    url(r'^(?P<user_name>\w+)/followers/$', 'get_followers'),
-    url(r'^(?P<user_name>\w+)/following/$', 'get_following'),
-)
+urlpatterns = [
+    path('', views.own_feed, name='own_feed'),
+    path('create_mime/', views.mime_create, name='mime_create'),
+    path('delete_mime/', views.mime_delete, name='mime_delete'),
+    path('<str:user_name>/', views.other_feed, name='other_feed'),
+    path('<str:user_name>/follow/', views.follow, name='follow'),
+    path('<str:user_name>/unfollow/', views.unfollow, name='unfollow'),
+    path('<str:user_name>/followers/', views.get_followers, name='get_followers'),
+    path('<str:user_name>/following/', views.get_following, name='get_following'),
+]

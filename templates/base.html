@@ -1,18 +1,11 @@
-{% load url from future %}
 <!DOCTYPE HTML>
 <html>
 <head>
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
   <title>{% block title %}Mimeograph{% endblock %}</title>
-  <!--[if IE]>
-    <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-  <![endif]-->
   <script src="{{ STATIC_URL }}javascript/jquery.js"></script>
   <link rel="stylesheet" href="{{ STATIC_URL }}css/blueprint/screen.css" type="text/css" media="screen, projection">
-  <link rel="stylesheet" href="{{ STATIC_URL }}css/blueprint/print.css" type="text/css" media="print"> 
-  <!--[if lt IE 8]>
-  <link rel="stylesheet" href="css/blueprint/ie.css" type="text/css" media="screen, projection">
-  <![endif]-->
+  <link rel="stylesheet" href="{{ STATIC_URL }}css/blueprint/print.css" type="text/css" media="print">
   <link rel="stylesheet" href="{{ STATIC_URL }}css/main.css" type="text/css" media="screen">
   {% block head %}
   {% endblock %}
@@ -22,19 +15,19 @@
       <div id="header">
       {% block header %}
       {% if user.is_authenticated %}
-          <h1 id="title"><a href="{% url 'mime.views.own_feed' %}">Mimeograph</a></h1>
+          <h1 id="title"><a href="{% url 'own_feed' %}">Mimeograph</a></h1>
       {% else %}
-          <h1 id="title"><a href="{% url 'shared.views.home' %}">Mimeograph</a></h1>
+          <h1 id="title"><a href="{% url 'home' %}">Mimeograph</a></h1>
       {% endif %}
           <div id="menu">
               {% block menu %}
                 <ul>
                     {% if user.is_authenticated %}
                         <li>Hi, {{ user.username }}</li>
-                        <li><a href="{% url 'shared.views.logout_view' %}">Log out</a></li>
+                        <li><a href="{% url 'logout' %}">Log out</a></li>
                     {% else %}
-                        <li><a href="{% url 'django.contrib.auth.views.login' %}">Log in</a></li>
-                        <li><a href="{% url 'shared.views.signup_view' %}">Create account</a></li>
+                        <li><a href="{% url 'login' %}">Log in</a></li>
+                        <li><a href="{% url 'signup' %}">Create account</a></li>
                     {% endif %}
                 </ul>
               {% endblock menu %}
@@ -58,11 +51,6 @@
             </div>
         {% endif %}
       {% block content %}
-        <p>Donec id elit non mi porta gravida at eget metus. Nulla vitae elit
-        libero, a pharetra augue. Nullam id dolor id nibh ultricies vehicula ut
-        id elit. Sed posuere consectetur est at lobortis. Cras mattis
-        consectetur purus sit amet fermentum. Aenean eu leo quam. Pellentesque
-        ornare sem lacinia quam venenatis vestibulum.</p>
       {% endblock %}
     </div><!-- end content-->
     <div id="footer">

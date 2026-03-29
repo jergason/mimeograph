@@ -4,9 +4,9 @@
     <div class="mime">
         <pre>{{ mime.content }}</pre>
     </div>
-    <h4>By <a href="{% url mime.views.other_feed mime.author.user.username %}">{{ mime.author.user.username }}</a></h4>
+    <h4>By <a href="{% url 'other_feed' mime.author.user.username %}">{{ mime.author.user.username }}</a></h4>
     {% if mime.author.user == user %}
-    <form action="{% url mime.views.mime_delete %}" method="POST">
+    <form action="{% url 'mime_delete' %}" method="POST">
             {% csrf_token %}
             <input type="hidden" name="id" value="{{ mime.id }}">
             <input class="delete" type="submit" value="Delete">

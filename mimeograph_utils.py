@@ -31,16 +31,16 @@ def convert_image(image):
 
         # Loop over each pixel and replace with a character of
         # approximately the same brightness.
-        str=""
+        result=""
         for y in range(0,im.size[1]):
             for x in range(0,im.size[0]):
                 lum=255-im.getpixel((x,y))
                 row=bisect(zonebounds,lum)
                 possibles=greyscale[row]
-                str=str+possibles[random.randint(0,len(possibles)-1)]
-            str=str+"\n"
+                result=result+possibles[random.randint(0,len(possibles)-1)]
+            result=result+"\n"
 
-        return str
+        return result
     except IOError:
         return None
 
